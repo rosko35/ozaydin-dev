@@ -10,8 +10,8 @@ from django.urls import reverse
 from .models import Message
 from .views import TS_SALT, client_ip
 
-TR_URL = "/iletisim/"
-EN_URL = "/en/contact/"
+TR_URL = "/tr/iletisim/"
+EN_URL = "/contact/"
 FETCH = {"HTTP_X_REQUESTED_WITH": "fetch", "HTTP_ACCEPT": "application/json"}
 
 
@@ -87,6 +87,13 @@ class ContactFormTests(TestCase):
         r = self.post(EN_URL)
         self.assertEqual(r.json()["message"], "Your message arrived, thank you! I usually reply within a day.")
         self.assertEqual(Message.objects.get().lang, "en")
+        self.assertIn("Dil: English", mail.outbox[0].body)
+
+    def test_en_success_without_js_redirects_to_english(self):
+        r = self.post(EN_URL, fetch=False)
+        self.assertRedirects(r, EN_URL + "?gonderildi=1", fetch_redirect_response=False)
+        r = self.c.get(EN_URL + "?gonderildi=1")
+        self.assertContains(r, "Your message arrived")
 
     def test_message_is_stripped(self):
         self.post(message="   " + "a" * 20 + "   ")

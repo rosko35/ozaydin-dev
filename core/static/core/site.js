@@ -608,7 +608,7 @@
   function fitName(h) {
     const nameEl = $('.name', h), band = $('.h-band', h), top = $('.h-top', h), lines = $$('.ln', nameEl);
     if (!nameEl || lines.length < 2) return null;
-    const mobile = mob.matches, up = (s) => s.toLocaleUpperCase(document.documentElement.lang || 'tr');
+    const mobile = mob.matches, up = (s) => s.toLocaleUpperCase(document.documentElement.lang || 'en');
     nameEl.style.fontSize = '100px'; nameEl.style.margin = '0';
     lines.forEach((l) => { l.style.fontSize = ''; l.style.marginLeft = '0px'; });
     h.style.setProperty('--l2', '0px');
@@ -831,7 +831,7 @@
     if (!sameSite(u)) return false;
     if (/^\/(admin|media|static)\//.test(u.pathname) || /\.(xml|txt|rss|pdf|png|jpe?g|webp)$/.test(u.pathname) || u.pathname.endsWith('/rss/')) return false;
     if (u.pathname === location.pathname && u.search === location.search && u.hash) return false;
-    const lang = (p) => (p === '/en' || p.startsWith('/en/') ? 'en' : 'tr');
+    const lang = (p) => (p === '/tr' || p.startsWith('/tr/') ? 'tr' : 'en');
     if (lang(u.pathname) !== lang(location.pathname)) return false; // dil değişince menü metinleri de değişir: tam yükleme
     return u;
   }

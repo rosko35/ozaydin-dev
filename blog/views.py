@@ -86,7 +86,7 @@ def lreverse(name, **kw):
 
 
 class PostFeed(Feed):
-    """RSS 2.0. Dil adresten gelir: /blog/rss/ Türkçe, /en/blog/rss/ İngilizce."""
+    """RSS 2.0. Dil adresten gelir: /blog/rss/ İngilizce, /tr/blog/rss/ Türkçe."""
 
     feed_type = Rss201rev2Feed
 

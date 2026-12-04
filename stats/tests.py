@@ -19,11 +19,16 @@ class CountTests(TestCase):
     def test_normal_page_counted_without_query(self):
         self.get("/?utm=x")
         row = DailyPage.objects.get()
-        self.assertEqual((row.path, row.lang, row.views, row.unique), ("/", "tr", 1, 1))
+        self.assertEqual((row.path, row.lang, row.views, row.unique), ("/", "en", 1, 1))
 
-    def test_english_lang(self):
+    def test_turkish_lang(self):
+        self.get("/tr/")
+        self.assertEqual(DailyPage.objects.get().lang, "tr")
+
+    def test_redirect_not_counted(self):
         self.get("/en/")
-        self.assertEqual(DailyPage.objects.get().lang, "en")
+        self.get("/projeler/")
+        self.assertEqual(DailyPage.objects.count(), 0)
 
     def test_pjax_counted(self):
         self.get("/", HTTP_X_REQUESTED_WITH="pjax")
@@ -47,7 +52,7 @@ class CountTests(TestCase):
     def test_same_visitor_one_unique(self):
         self.get("/")
         self.get("/")
-        self.get("/en/")
+        self.get("/tr/")
         total = sum(DailyPage.objects.values_list("views", flat=True))
         unique = sum(DailyPage.objects.values_list("unique", flat=True))
         self.assertEqual((total, unique), (3, 1))

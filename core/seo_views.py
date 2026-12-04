@@ -111,7 +111,7 @@ def webmanifest(request):
         "name": "Emre Özaydın · ozaydin.dev",
         "short_name": "ozaydin.dev",
         "description": ui("site.description"),
-        "lang": "tr",
+        "lang": "en",
         "start_url": "/",
         "scope": "/",
         "display": "browser",
@@ -130,3 +130,57 @@ def webmanifest(request):
 def favicon(request):
     # Yayında Nginx bu dosyayı doğrudan verir; bu yönlendirme bilgisayarda ve yedek olarak çalışır.
     return redirect(static("core/icons/favicon.ico"), permanent=False)
+
+
+@require_GET
+@cache_control(public=True, max_age=3600)
+def llms_txt(request):
+    """/llms.txt: dil modelleri için sitenin kısa, düz metin özeti (İngilizce). Veritabanından üretilir."""
+    from . import social
+    from .routes import lreverse
+    from .seo import absolute
+
+    with translation.override("en"):
+        lines = [
+            "# Emre Özaydın",
+            "",
+            "> Emre Özaydın (also written Emre Ozaydin) is an information systems and technologies student at "
+            "Eastern Mediterranean University (EMU) in North Cyprus. He writes security tools in Python and "
+            "builds web apps with Django. He is open to a long-term internship.",
+            "",
+            "This is his personal site, ozaydin.dev. English pages are at the root; Turkish pages are under /tr/.",
+            "",
+            "## Pages",
+            "",
+            f"- [About]({absolute(lreverse('about'))}): education, experience, tools and languages",
+            f"- [Projects]({absolute(lreverse('projects'))}): everything he has built, with details",
+            f"- [Writing]({absolute(lreverse('blog'))}): blog posts (RSS: {absolute(lreverse('blog_feed'))})",
+            f"- [Contact]({absolute(lreverse('contact'))}): email and contact form",
+        ]
+        projects = Project.objects.filter(is_published=True).order_by("number")
+        if projects:
+            lines += ["", "## Projects", ""]
+            for p in projects:
+                extra = f" Code: {p.repo_url}" if p.repo_url else ""
+                lines.append(f"- [{p.title}]({absolute(lreverse('project', slug=p.slug))}): "
+                             f"{' '.join(tfield(p, 'summary').split())}{extra}")
+        Post = post_model()
+        posts = list(Post.objects.published()[:20]) if Post else []
+        if posts:
+            lines += ["", "## Writing", ""]
+            for post in posts:
+                date = f" ({post.published_at:%Y-%m-%d})" if post.published_at else ""
+                lines.append(f"- [{tfield(post, 'title')}]({absolute(lreverse('post', slug=post.slug))}){date}: "
+                             f"{' '.join(tfield(post, 'summary').split())}")
+        lines += ["", "## Contact", "", f"- Email: {social.EMAIL}"]
+        lines += [f"- {p['label']}: {p['url']}" for p in social.profiles()]
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
+
+
+@require_GET
+@cache_control(public=True, max_age=86400)
+def indexnow_key(request, key):
+    """IndexNow anahtar dosyası: arama motoru, gönderimin bu siteden geldiğini bu dosyayla doğrular."""
+    if not settings.INDEXNOW_KEY or key != settings.INDEXNOW_KEY:
+        raise Http404
+    return HttpResponse(settings.INDEXNOW_KEY, content_type="text/plain; charset=utf-8")

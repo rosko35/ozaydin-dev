@@ -82,7 +82,7 @@ def record(request):
     except IntegrityError:
         pass
     path = request.path[:200]
-    lang = getattr(request, "LANGUAGE_CODE", "tr")[:2]
+    lang = getattr(request, "LANGUAGE_CODE", "en")[:2]
     new = 1 if is_new else 0
     _upsert(DailyPage, {"date": today, "path": path}, {"views": 1, "unique": new}, {"lang": lang, "views": 1, "unique": new})
     if is_new:

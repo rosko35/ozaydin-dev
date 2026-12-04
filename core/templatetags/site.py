@@ -14,6 +14,14 @@ def ui(key, **kw):
     return mark_safe(ui_text(key, **kw))
 
 
+@register.simple_tag(takes_context=True)
+def page_title(context):
+    """{% page_title %}: sayfanın <title> metni (core.seo.page_title, tek kaynak)."""
+    from core.seo import page_title as _page_title
+
+    return _page_title(context.flatten())
+
+
 @register.simple_tag
 def lurl(name, **kwargs):
     """{% lurl "project" slug=p.slug %}: adresin şu anki dildeki hâli."""

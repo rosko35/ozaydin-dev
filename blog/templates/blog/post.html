@@ -1,5 +1,5 @@
 {% extends "base.html" %}{% load site %}
-{% block extra_head %}{% if preview %}<meta name="robots" content="noindex">{% endif %}<link rel="alternate" type="application/rss+xml" title="{% ui 'blog.rss_title' %}" href="{{ site_url }}{% lurl 'blog_feed' %}">{% endblock %}
+{% block extra_head %}<link rel="alternate" type="application/rss+xml" title="{% ui 'blog.rss_title' %}" href="{{ site_url }}{% lurl 'blog_feed' %}">{% endblock %}
 {% block content %}
 <article class="page pad post-page">
   <div class="wrap">
@@ -7,7 +7,7 @@
       <div class="page-head">
         <a class="link back" href="{% lurl 'blog' %}"><span class="ar" aria-hidden="true">←</span> {% ui "blog.back" %}</a>
         {% if preview %}<p class="draft-flag" role="status"><span class="label">{% ui "blog.draft" %}</span> {% ui "blog.draft_p" %}</p>{% endif %}
-        <p class="label post-meta">{% if post.published_at %}<time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"Y-m-d" }}</time> · {% endif %}{% ui "blog.minutes" n=post.reading_minutes %}{% for tg in post.tags.all %} · <a href="{% lurl 'blog_tag' slug=tg.slug %}">#{{ tg|t:"name" }}</a>{% endfor %}</p>
+        <p class="label post-meta"><a href="{% lurl 'about' %}" rel="author">Emre Özaydın</a> · {% if post.published_at %}<time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"Y-m-d" }}</time> · {% endif %}{% ui "blog.minutes" n=post.reading_minutes %}{% for tg in post.tags.all %} · <a href="{% lurl 'blog_tag' slug=tg.slug %}">#{{ tg|t:"name" }}</a>{% endfor %}</p>
         <h1 class="t post-title" data-dc tabindex="-1">{{ post|t:"title" }}</h1>
         <p class="lead post-lead">{{ post|t:"summary" }}</p>
         {% if post.only_tr %}<p class="only-tr"><i class="bit" aria-hidden="true"></i>{% ui "blog.only_tr" %}</p>{% endif %}

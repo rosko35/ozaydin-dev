@@ -2,21 +2,25 @@ from django.core.files.base import ContentFile
 from django.test import TestCase, override_settings
 import tempfile
 
+from core.routes import lreverse
+
 from .models import Project
 
 
 @override_settings(MEDIA_ROOT=tempfile.mkdtemp())
 class ProjectPageTests(TestCase):
     def test_list_and_detail_both_languages(self):
-        for url in ("/projeler/", "/projeler/safe-city-2072/", "/en/projects/", "/en/projects/safe-city-2072/"):
+        for url in (lreverse("projects", "tr"), lreverse("project", "tr", slug="safe-city-2072"),
+                    lreverse("projects", "en"), lreverse("project", "en", slug="safe-city-2072")):
             self.assertEqual(self.client.get(url, HTTP_HOST="localhost").status_code, 200, url)
 
     def test_demo_video_shown_when_uploaded(self):
         p = Project.objects.get(slug="safe-city-2072")
-        r = self.client.get("/projeler/safe-city-2072/", HTTP_HOST="localhost")
+        url = lreverse("project", "tr", slug="safe-city-2072")
+        r = self.client.get(url, HTTP_HOST="localhost")
         self.assertNotContains(r, "<video")
         p.video.save("demo.mp4", ContentFile(b"\x00\x00\x00\x18ftypmp42"), save=True)
-        r = self.client.get("/projeler/safe-city-2072/", HTTP_HOST="localhost")
+        r = self.client.get(url, HTTP_HOST="localhost")
         self.assertContains(r, "<video")
         self.assertContains(r, 'type="video/mp4"')
 
@@ -24,13 +28,18 @@ class ProjectPageTests(TestCase):
         # Proje dizininde imleci izleyen kart: kapağı olan projede görsel var, olmayanda yok.
         from io import BytesIO
         from PIL import Image
+
+        from .models import ProjectImage
+        # Örnek veride (seed) görselli projeler olabilir: önce hepsini görselsiz yap.
+        ProjectImage.objects.all().delete()
+        Project.objects.update(cover="", video_poster="", card_thumb="", card_thumb_src="", card_w=0, card_h=0)
         r = self.client.get("/", HTTP_HOST="localhost")
         self.assertNotContains(r, "data-peek=")
         buf = BytesIO()
         Image.new("RGB", (64, 48), "gray").save(buf, "PNG")
         p = Project.objects.get(slug="safe-city-2072")
         p.cover.save("k.png", ContentFile(buf.getvalue()), save=True)
-        for url in ("/", "/projeler/", "/en/projects/"):
+        for url in ("/", "/tr/", lreverse("projects", "tr"), lreverse("projects", "en")):
             r = self.client.get(url, HTTP_HOST="localhost")
             self.assertContains(r, "data-peek=", count=1)
             self.assertContains(r, 'class="shot"')
@@ -49,7 +58,7 @@ class ProjectPageTests(TestCase):
         p = Project.objects.get(slug="safe-city-2072")
         p.cover.save("buyuk.png", png(1600, 1200, "gray"), save=True)
         updated = Project.objects.get(pk=p.pk).updated
-        r = self.client.get("/projeler/", HTTP_HOST="localhost")
+        r = self.client.get(lreverse("projects", "tr"), HTTP_HOST="localhost")
         p.refresh_from_db()
         self.assertTrue(p.card_thumb.name.startswith("projects/cards/"))
         self.assertTrue(p.card_thumb.name.endswith(".webp"))
@@ -97,5 +106,5 @@ class NewProjectsTests(TestCase):
 
     def test_detail_pages_both_languages(self):
         for slug in NEW_PROJECTS.values():
-            for url in (f"/projeler/{slug}/", f"/en/projects/{slug}/"):
+            for url in (lreverse("project", "tr", slug=slug), lreverse("project", "en", slug=slug)):
                 self.assertEqual(self.client.get(url, HTTP_HOST="localhost").status_code, 200, url)

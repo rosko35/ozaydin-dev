@@ -8,8 +8,9 @@ from core.routes import urlpatterns_for
 urlpatterns = [
     path(settings.ADMIN_URL, admin.site.urls),
     path("", include("core.urls")),  # dilden bağımsız: robots.txt, sitemap.xml
-    path("en/", include((urlpatterns_for("en"), "en"), namespace="en")),
-    path("", include((urlpatterns_for("tr"), "tr"), namespace="tr")),
+    # Ana dil İngilizce: kökte. Türkçe /tr/ altında. Eski adresler: core.middleware.LegacyRedirects.
+    path("tr/", include((urlpatterns_for("tr"), "tr"), namespace="tr")),
+    path("", include((urlpatterns_for("en"), "en"), namespace="en")),
 ]
 
 if settings.DEBUG:

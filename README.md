@@ -6,7 +6,7 @@ A bilingual (Turkish / English) portfolio and blog written in Django and run on 
 
 ## Features
 
-- Turkish at the root, English under `/en/`, with matching addresses for every page.
+- English at the root, Turkish under `/tr/`, with matching addresses for every page. Old addresses (`/en/...`, and Turkish ones such as `/projeler/`) redirect permanently (301) to their new place.
 - Projects managed from the admin panel: photo gallery, demo video, and uploaded images are resized and converted to WebP automatically.
 - Markdown blog with tags, an RSS feed, and draft preview.
 - Working contact form with spam protection (hidden field, rate limit, link check) and e-mail notification.
@@ -93,7 +93,7 @@ python manage.py test
 
 ## Contact
 
-Use the [contact page](https://ozaydin.dev/en/contact/) or [LinkedIn](https://www.linkedin.com/in/emre-%C3%B6zayd%C4%B1n-b65409270/).
+Use the [contact page](https://ozaydin.dev/contact/) or [LinkedIn](https://www.linkedin.com/in/emre-%C3%B6zayd%C4%B1n-b65409270/).
 
 ## License
 
@@ -109,7 +109,7 @@ Django ile yazılmış, kendi Ubuntu sunucumda çalışan iki dilli (Türkçe / 
 
 ## Özellikler
 
-- Türkçe kök adreste, İngilizce `/en/` altında; her sayfanın iki dilde karşılığı var.
+- İngilizce kök adreste, Türkçe `/tr/` altında; her sayfanın iki dilde karşılığı var. Eski adresler (`/en/...` ve `/projeler/` gibi Türkçe adresler) yeni yerlerine kalıcı (301) yönlendirilir.
 - Admin panelinden yönetilen projeler: fotoğraf galerisi, demo videosu, yüklenen görseller otomatik küçültülüp WebP'ye çevrilir.
 - Markdown blog: etiketler, RSS, taslak önizleme.
 - Çalışan iletişim formu: spam koruması (gizli alan, hız sınırı, link denetimi) ve e-posta bildirimi.
@@ -196,7 +196,7 @@ python manage.py test
 
 ## İletişim
 
-[İletişim sayfası](https://ozaydin.dev/iletisim/) ya da [LinkedIn](https://www.linkedin.com/in/emre-%C3%B6zayd%C4%B1n-b65409270/).
+[İletişim sayfası](https://ozaydin.dev/tr/iletisim/) ya da [LinkedIn](https://www.linkedin.com/in/emre-%C3%B6zayd%C4%B1n-b65409270/).
 
 ## Lisans
 

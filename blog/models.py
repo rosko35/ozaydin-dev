@@ -39,7 +39,7 @@ class Tag(models.Model):
     def __str__(self):
         return self.name_tr
 
-    def get_absolute_url(self, lang="tr"):
+    def get_absolute_url(self, lang="en"):
         return reverse(f"{lang}:blog_tag", kwargs={"slug": self.slug})
 
 
@@ -91,7 +91,7 @@ class Post(models.Model):
     def __str__(self):
         return self.title_tr
 
-    def get_absolute_url(self, lang="tr"):
+    def get_absolute_url(self, lang="en"):
         return reverse(f"{lang}:post", kwargs={"slug": self.slug})
 
     @property

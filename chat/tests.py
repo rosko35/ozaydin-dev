@@ -26,7 +26,7 @@ class ChatTests(TestCase):
 
     @override_settings(**ON)
     def test_button_shown_when_enabled(self):
-        r = self.client.get("/en/", HTTP_HOST="localhost")
+        r = self.client.get("/", HTTP_HOST="localhost")
         self.assertContains(r, 'id="chat-fab"')
         self.assertContains(r, "Ask about Emre")
 
@@ -94,6 +94,11 @@ class ChatTests(TestCase):
         self.assertIn("Doğu Akdeniz", p)
         self.assertIn("uydurma", p)
         self.assertNotIn("+90", p)
+        # ana dil İngilizce: önerilen adresler kökte, Türkçeleri /tr/ altında; eski /en/ adresleri yok
+        self.assertIn("ozaydin.dev/contact/", p)
+        self.assertIn("ozaydin.dev/tr/iletisim/", p)
+        self.assertIn("https://ozaydin.dev/projects/safe-city-2072/ (Türkçe: https://ozaydin.dev/tr/projeler/safe-city-2072/)", p)
+        self.assertNotIn("/en/", p)
 
 
 class GeminiRequestTests(TestCase):

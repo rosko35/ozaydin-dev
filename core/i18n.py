@@ -125,7 +125,13 @@ STRINGS = {
     "contact.hp": ("Bu alanı boş bırak", "Leave this field empty"),
     # Hakkımda
     "about.title": ("Hakkımda", "About"),
-    "about.eyebrow": ("Bilişim öğrencisi · Türkiye", "IT student · Türkiye"),
+    "about.eyebrow": ("Hakkımda · Bilişim öğrencisi", "About · IT student"),
+    "about.intro": (
+        "Emre Özaydın, Doğu Akdeniz Üniversitesi'nde (DAÜ) <b>bilişim sistemleri ve teknolojileri</b> öğrencisi. "
+        "Python ile güvenlik araçları yazıyor, Django ile web uygulamaları geliştiriyor.",
+        "Emre Özaydın is an <b>information systems and technologies</b> student at Eastern Mediterranean University (EMU). "
+        "He writes security tools in Python and builds web apps with Django.",
+    ),
     # Blog
     "blog.title": ("Yazılar", "Writing"),
     # 404
@@ -137,7 +143,7 @@ STRINGS = {
         "Emre Özaydın'ın yazıları: güvenlik, sunucular, Django ve öğrenirken not aldıklarım.",
         "Posts by Emre Özaydın: security, servers, Django and notes from learning along the way.",
     ),
-    "blog.tag_description": ("“{tag}” etiketli yazılar.", "Posts tagged “{tag}”."),
+    "blog.tag_description": ("Emre Özaydın'ın “{tag}” etiketli yazıları.", "Posts by Emre Özaydın tagged “{tag}”."),
     "blog.count": ("{n} yazı", "{n} posts"),
     "blog.empty": ("Henüz yazı yok.", "No posts yet."),
     "blog.empty_p": ("İlk yazı hazırlanıyor. Yayımlanınca burada ve RSS'te görünecek.", "The first post is on its way. It will show up here and in the RSS feed."),
@@ -215,4 +221,46 @@ STRINGS.update({
         "Ziyaretçi sayısı çerezsiz ve kişisel veri tutmadan, sadece sayfa bazında sayılır. “Takip edilmeyi reddet” (DNT) ayarın açıksa hiç sayılmazsın.",
         "Visits are counted without cookies or personal data, per page only. If your Do Not Track setting is on, you are not counted at all.",
     ),
+})
+
+
+# Arama motorları: sayfa başlıkları, açıklamalar (meta description), yapılandırılmış veri.
+# Açıklamalar 140–160 karakter, isim geçen doğal cümleler (core/tests.py uzunluğu denetler).
+STRINGS.update({
+    "seo.title.home": ("Emre Özaydın — Bilişim öğrencisi · Python ve Django", "Emre Özaydın — IT student · Python and Django"),
+    "seo.title.about": ("Emre Özaydın · Hakkımda", "Emre Özaydın · About"),
+    "seo.desc.home": (
+        "Emre Özaydın, Doğu Akdeniz Üniversitesi'nde bilişim sistemleri ve teknolojileri öğrencisi. "
+        "Python ile güvenlik araçları, Django ile web uygulamaları yazıyor.",
+        "Emre Özaydın is an IT student at Eastern Mediterranean University in North Cyprus. "
+        "He writes security tools in Python and builds web apps with Django.",
+    ),
+    "seo.desc.about": (
+        "Emre Özaydın hakkında: Doğu Akdeniz Üniversitesi'ndeki eğitimi, staj ve iş deneyimi, kullandığı araçlar "
+        "ve konuştuğu diller. Uzun dönem staja açık.",
+        "About Emre Özaydın: his studies at Eastern Mediterranean University, past work, the tools he uses "
+        "and the languages he speaks. Open to a long-term internship.",
+    ),
+    "seo.desc.projects": (
+        "Emre Özaydın'ın projeleri: Python ile yazdığı güvenlik araçları, Django ile kurduğu web uygulamaları ve "
+        "diğer işleri; her birinde sorun, yöntem ve sonuç.",
+        "Projects by Emre Özaydın: security tools in Python, web apps in Django and other things he has built, "
+        "each with the problem, the approach and the result.",
+    ),
+    "seo.desc.blog": (
+        "Emre Özaydın'ın yazıları: Python, Django, Linux sunucular ve güvenlik üzerine, kendi projelerinden ve "
+        "denemelerinden çıkan notlar ve sonuçlar.",
+        "Writing by Emre Özaydın on Python, Django, Linux servers and security: notes and results from his own "
+        "projects, experiments and the servers he runs.",
+    ),
+    "seo.desc.contact": (
+        "Emre Özaydın'a e-postayla ya da bu sayfadaki formla ulaşabilirsin. Doğu Akdeniz Üniversitesi'nde "
+        "bilişim sistemleri öğrencisi ve uzun dönem staja açık.",
+        "Contact Emre Özaydın by email or with the form on this page. He is an IT student at Eastern "
+        "Mediterranean University and open to a long-term internship.",
+    ),
+    # Proje ve yazı açıklamasının (kendi özeti) sonuna, 160 karaktere sığarsa eklenir.
+    "seo.by.project": ("Emre Özaydın'ın projesi.", "A project by Emre Özaydın."),
+    "seo.by.post": ("Emre Özaydın'ın yazısı.", "A post by Emre Özaydın."),
+    "seo.job_title": ("Bilişim Sistemleri ve Teknolojileri Öğrencisi", "Information Systems and Technologies Student"),
 })

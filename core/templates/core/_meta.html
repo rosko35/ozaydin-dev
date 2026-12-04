@@ -1,10 +1,11 @@
 {% load seo site %}{% seo_head as seo %}<meta name="description" content="{{ seo.description }}">
-{% if seo.noindex %}<meta name="robots" content="noindex">
+<meta name="author" content="Emre Özaydın">
+{% if seo.noindex %}<meta name="robots" content="{{ seo.robots }}">
 {% else %}<link rel="canonical" href="{{ seo.canonical }}">
-{% endif %}{% if alt_urls %}<link rel="alternate" hreflang="tr" href="{{ site_url }}{{ alt_urls.tr }}">
-<link rel="alternate" hreflang="en" href="{{ site_url }}{{ alt_urls.en }}">
-<link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ alt_urls.tr }}">
-{% endif %}<meta property="og:site_name" content="ozaydin.dev">
+{% endif %}{% if alt_urls %}<link rel="alternate" hreflang="en" href="{{ site_url }}{{ alt_urls.en }}">
+<link rel="alternate" hreflang="tr" href="{{ site_url }}{{ alt_urls.tr }}">
+<link rel="alternate" hreflang="x-default" href="{{ site_url }}{{ alt_urls.en }}">
+{% endif %}<meta property="og:site_name" content="Emre Özaydın">
 <meta property="og:type" content="{{ seo.og_type }}">
 <meta property="og:title" content="{{ seo.title }}">
 <meta property="og:description" content="{{ seo.description }}">
@@ -26,4 +27,7 @@
 <meta name="twitter:image:alt" content="{{ seo.image_alt }}">
 <script type="application/ld+json">{{ seo.jsonld }}</script>
 
-{% if google_verification and page_key == "home" %}<meta name="google-site-verification" content="{{ google_verification }}">{% endif %}
+{% if page_key == "home" %}{% if google_verification %}<meta name="google-site-verification" content="{{ google_verification }}">
+{% endif %}{% if bing_verification %}<meta name="msvalidate.01" content="{{ bing_verification }}">
+{% endif %}{% if yandex_verification %}<meta name="yandex-verification" content="{{ yandex_verification }}">
+{% endif %}{% endif %}

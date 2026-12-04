@@ -59,7 +59,7 @@ def ask(request):
         data = json.loads(request.body.decode() or "{}")
     except (ValueError, UnicodeDecodeError):
         return JsonResponse({"ok": False}, status=400)
-    lang = "en" if data.get("lang") == "en" else "tr"
+    lang = "tr" if data.get("lang") == "tr" else "en"
     if not _same_origin(request) or request.content_type != "application/json":
         return JsonResponse({"ok": False}, status=403)
     if not enabled():

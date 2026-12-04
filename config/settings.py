@@ -46,6 +46,7 @@ INSTALLED_APPS = [
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    "core.middleware.LegacyRedirects",  # eski adresler (Türkçe kökte, İngilizce /en/ altındayken) → 301
     "django.contrib.sessions.middleware.SessionMiddleware",
     "core.middleware.LanguageFromPath",
     "django.middleware.common.CommonMiddleware",
@@ -103,8 +104,10 @@ AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
 
-LANGUAGE_CODE = "tr"
-LANGUAGES = [("tr", "Türkçe"), ("en", "English")]
+# Ana dil İngilizce (kökteki adresler); Türkçe /tr/ altında. Yönetim paneli yine Türkçe
+# (core.middleware.LanguageFromPath).
+LANGUAGE_CODE = "en"
+LANGUAGES = [("en", "English"), ("tr", "Türkçe")]
 TIME_ZONE = "Europe/Istanbul"
 USE_I18N = True
 USE_TZ = True
@@ -144,6 +147,24 @@ EMAIL_TIMEOUT = 10
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER or "noreply@ozaydin.dev"
 # Google Search Console doğrulama kodu (HTML etiketi yöntemi; sadece content="..." içindeki değer).
 GOOGLE_SITE_VERIFICATION = os.environ.get("DJANGO_GOOGLE_VERIFICATION", "")
+# Bing Webmaster Tools (msvalidate.01) ve Yandex Webmaster doğrulama kodları; aynı yöntem.
+BING_SITE_VERIFICATION = os.environ.get("DJANGO_BING_VERIFICATION", "")
+YANDEX_SITE_VERIFICATION = os.environ.get("DJANGO_YANDEX_VERIFICATION", "")
+# IndexNow anahtarı (Bing, Yandex vb.). Ayarlıysa /<anahtar>.txt sunulur ve `manage.py indexnow`
+# değişen adresleri bildirir. Boşsa ikisi de kapalı.
+INDEXNOW_KEY = os.environ.get("DJANGO_INDEXNOW_KEY", "").strip()
+
+# Dış profiller: alt bilgi, İletişim sayfası, JSON-LD sameAs, llms.txt ve sohbet asistanı hep buradan okur.
+# Sıra: GitHub, LinkedIn, YouTube, Instagram. YouTube ve Instagram adresleri ortam değişkeniyle
+# değiştirilebilir; boş dizeye ayarlanırsa o bağlantı hiçbir yerde görünmez.
+SOCIAL_LINKS = [
+    {"key": "github", "label": "GitHub", "url": "https://github.com/rosko35"},
+    {"key": "linkedin", "label": "LinkedIn", "url": "https://www.linkedin.com/in/emre-%C3%B6zayd%C4%B1n-b65409270/"},
+    {"key": "youtube", "label": "YouTube",
+     "url": os.environ.get("DJANGO_YOUTUBE_URL", "https://www.youtube.com/@ozaydindev").strip()},
+    {"key": "instagram", "label": "Instagram",
+     "url": os.environ.get("DJANGO_INSTAGRAM_URL", "https://www.instagram.com/ozaydin.dev/").strip()},
+]
 
 # Sitedeki sohbet asistanı. Anahtar yoksa düğme hiç görünmez.
 CHAT_PROVIDER = os.environ.get("DJANGO_CHAT_PROVIDER", "gemini")

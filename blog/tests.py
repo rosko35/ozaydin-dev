@@ -9,6 +9,7 @@ from django.test import Client, TestCase, override_settings
 from django.utils import timezone, translation
 from PIL import Image
 
+from core.routes import lreverse
 from projects.models import Project
 
 from .markdown import clean, render
@@ -49,12 +50,12 @@ class VisibilityTests(Base):
 
     def test_draft_404_and_preview(self):
         make_post("taslak", status=Post.Status.DRAFT)
-        self.assertEqual(self.c.get("/blog/taslak/").status_code, 404)
-        self.assertEqual(self.c.get("/blog/taslak/?onizleme=1").status_code, 404)
+        self.assertEqual(self.c.get("/tr/blog/taslak/").status_code, 404)
+        self.assertEqual(self.c.get("/tr/blog/taslak/?onizleme=1").status_code, 404)
         get_user_model().objects.create_superuser("emre", "e@example.com", "x")
         self.c.login(username="emre", password="x")
-        self.assertEqual(self.c.get("/blog/taslak/").status_code, 404)
-        r = self.c.get("/blog/taslak/?onizleme=1")
+        self.assertEqual(self.c.get("/tr/blog/taslak/").status_code, 404)
+        r = self.c.get("/tr/blog/taslak/?onizleme=1")
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "Taslak önizleme")
         self.assertContains(r, 'name="robots" content="noindex"')
@@ -72,18 +73,19 @@ class VisibilityTests(Base):
 class PageTests(Base):
     def test_list_tr_en(self):
         make_post("a")
-        r = self.c.get("/blog/")
+        r = self.c.get(lreverse("blog", "tr"))
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.context["page_key"], "blog")
         self.assertContains(r, "Başlık a")
         self.assertContains(r, "1 yazı")
-        r = self.c.get("/en/blog/")
+        self.assertContains(r, 'href="/tr/blog/a/"')
+        r = self.c.get(lreverse("blog", "en"))
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "Title a")
-        self.assertContains(r, "/en/blog/a/")
+        self.assertContains(r, 'href="/blog/a/"')
 
     def test_empty_list(self):
-        r = self.c.get("/blog/")
+        r = self.c.get(lreverse("blog", "tr"))
         self.assertContains(r, "Henüz yazı yok")
 
     def test_pagination(self):
@@ -100,7 +102,7 @@ class PageTests(Base):
         project = Project.objects.get(slug="ozaydin-dev")
         older = make_post("eski", published_at=timezone.now() - timedelta(days=3))
         p = make_post("yeni", related_project=project, body_tr="## Ağ ayarları\n\nMetin.")
-        r = self.c.get("/blog/yeni/")
+        r = self.c.get(lreverse("post", "tr", slug="yeni"))
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.context["page_key"], "post")
         self.assertEqual(r.context["article"], p)
@@ -108,10 +110,10 @@ class PageTests(Base):
         self.assertEqual(r.context["page_description"], "Türkçe özet")
         self.assertContains(r, 'id="ag-ayarlari"')
         self.assertContains(r, "İlgili proje")
-        self.assertContains(r, "/projeler/ozaydin-dev/")
+        self.assertContains(r, "/tr/projeler/ozaydin-dev/")
         self.assertContains(r, 'data-form="d-10"')  # 2. yazı
         self.assertEqual(r.context["prev_post"], older)
-        r = self.c.get("/en/blog/yeni/")
+        r = self.c.get(lreverse("post", "en", slug="yeni"))
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "Title yeni")
         self.assertContains(r, "English <strong>body</strong> text.")
@@ -119,52 +121,57 @@ class PageTests(Base):
 
     def test_en_falls_back_to_tr(self):
         make_post("sadece-tr", title_en="", summary_en="", body_en="")
-        r = self.c.get("/en/blog/")
+        r = self.c.get(lreverse("blog", "en"))
         self.assertContains(r, "Başlık sadece-tr")
         self.assertContains(r, "only in Turkish")
-        r = self.c.get("/en/blog/sadece-tr/")
+        r = self.c.get(lreverse("post", "en", slug="sadece-tr"))
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "Türkçe <strong>gövde</strong> metni.")
         self.assertContains(r, "This post is only in Turkish for now.")
         self.assertContains(r, 'class="prose" lang="tr"')
         # Türkçe sayfada not çıkmaz
-        self.assertNotContains(self.c.get("/blog/sadece-tr/"), "sadece Türkçe")
+        self.assertNotContains(self.c.get(lreverse("post", "tr", slug="sadece-tr")), "sadece Türkçe")
 
     def test_tag_page(self):
         t = Tag.objects.create(name_tr="sunucu", name_en="server", slug="sunucu-test")
         p = make_post("etiketli")
         p.tags.add(t)
         make_post("etiketsiz")
-        r = self.c.get("/blog/etiket/sunucu-test/")
+        r = self.c.get(lreverse("blog_tag", "tr", slug="sunucu-test"))
         self.assertEqual(r.status_code, 200)
         self.assertContains(r, "#sunucu")
-        self.assertContains(r, "/blog/etiketli/")
+        self.assertContains(r, "/tr/blog/etiketli/")
         self.assertNotContains(r, "/blog/etiketsiz/")
-        r = self.c.get("/en/blog/tag/sunucu-test/")
+        r = self.c.get(lreverse("blog_tag", "en", slug="sunucu-test"))
         self.assertContains(r, "#server")
-        self.assertEqual(self.c.get("/blog/etiket/yok/").status_code, 404)
+        self.assertContains(r, 'href="/blog/etiketli/"')
+        self.assertEqual(self.c.get("/tr/blog/etiket/yok/").status_code, 404)
+        self.assertEqual(self.c.get("/blog/tag/yok/").status_code, 404)
 
 
 class FeedTests(Base):
     def test_rss_tr_en(self):
         make_post("rss-yazi")
         make_post("taslak-rss", status=Post.Status.DRAFT)
-        r = self.c.get("/blog/rss/")
+        r = self.c.get(lreverse("blog_feed", "tr"))
         self.assertEqual(r.status_code, 200)
         self.assertTrue(r["Content-Type"].startswith("application/rss+xml"))
         body = r.content.decode()
         self.assertIn("<language>tr</language>", body)
-        self.assertIn("<link>http://localhost/blog/</link>", body)
-        self.assertIn("<link>http://localhost/blog/rss-yazi/</link>", body)
+        self.assertIn("<link>http://localhost/tr/blog/</link>", body)
+        self.assertIn("<link>http://localhost/tr/blog/rss-yazi/</link>", body)
+        self.assertIn('href="http://localhost/tr/blog/rss/" rel="self"', body)
         self.assertIn("Başlık rss-yazi", body)
         self.assertIn("Türkçe özet", body)
         self.assertNotIn("taslak-rss", body)
-        r = self.c.get("/en/blog/rss/")
+        r = self.c.get("/blog/rss/")  # kökteki RSS artık İngilizce
         body = r.content.decode()
         self.assertIn("<language>en</language>", body)
         self.assertIn("Title rss-yazi", body)
         self.assertIn("English summary", body)
-        self.assertIn("<link>http://localhost/en/blog/rss-yazi/</link>", body)
+        self.assertIn("<link>http://localhost/blog/</link>", body)
+        self.assertIn("<link>http://localhost/blog/rss-yazi/</link>", body)
+        self.assertIn('href="http://localhost/blog/rss/" rel="self"', body)
 
     def test_reserved_slug(self):
         from django.core.exceptions import ValidationError
@@ -221,7 +228,8 @@ class ModelTests(TestCase):
         p = make_post("html", body_tr="**kalın**", body_en="")
         self.assertIn("<strong>kalın</strong>", p.body_html_tr)
         self.assertEqual(p.body_html_en, "")
-        self.assertEqual(p.get_absolute_url("en"), "/en/blog/html/")
+        self.assertEqual(p.get_absolute_url("en"), "/blog/html/")
+        self.assertEqual(p.get_absolute_url("tr"), "/tr/blog/html/")
 
     def test_seed_post_is_draft(self):
         # 0002_ilk_yazi migration'ı: taslak, iki dilli, etiketli
@@ -286,5 +294,5 @@ class ProjectPostsSeedTests(TestCase):
     def test_pages_tr_en(self):
         c = Client(HTTP_HOST="localhost")
         for slug in PROJE_YAZILARI:
-            self.assertEqual(c.get(f"/blog/{slug}/").status_code, 200, slug)
-            self.assertEqual(c.get(f"/en/blog/{slug}/").status_code, 200, slug)
+            self.assertEqual(c.get(lreverse("post", "tr", slug=slug)).status_code, 200, slug)
+            self.assertEqual(c.get(lreverse("post", "en", slug=slug)).status_code, 200, slug)

@@ -4,7 +4,8 @@ from .i18n import STRINGS
 
 
 def lang():
-    return "en" if get_language() == "en" else "tr"
+    """Şu anki dil: "tr" ya da "en". Bilinmeyen/etkin olmayan dilde ana dil (İngilizce)."""
+    return "tr" if get_language() == "tr" else "en"
 
 
 def ui(key, **kw):

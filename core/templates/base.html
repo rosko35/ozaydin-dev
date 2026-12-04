@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{% block title %}{% if page_title %}{{ page_title }} · ozaydin.dev{% else %}{% ui "site.title" %}{% endif %}{% endblock %}</title>
+<title>{% block title %}{% page_title %}{% endblock %}</title>
 {% include "core/_meta.html" %}
 <meta name="theme-color" content="#080D12">
 <link rel="icon" href="{% static 'core/icons/favicon.svg' %}" type="image/svg+xml">
@@ -33,7 +33,7 @@
     </nav>
     <p class="status"><i class="dot" aria-hidden="true"></i>{% ui "status.open" %}</p>
     <nav class="langs" aria-label="{% ui 'lang.switch' %}">
-      <a href="{{ alt_urls.tr|default:'/' }}" hreflang="tr" lang="tr" data-lang="tr"{% if lang == 'tr' %} aria-current="true"{% endif %}>TR</a><span aria-hidden="true">/</span><a href="{{ alt_urls.en|default:'/en/' }}" hreflang="en" lang="en" data-lang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>EN</a>
+      <a href="{{ alt_urls.en|default:'/' }}" hreflang="en" lang="en" data-lang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>EN</a><span aria-hidden="true">/</span><a href="{{ alt_urls.tr|default:'/tr/' }}" hreflang="tr" lang="tr" data-lang="tr"{% if lang == 'tr' %} aria-current="true"{% endif %}>TR</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" data-open="{% ui 'nav.menu' %}" data-close="{% ui 'nav.close' %}">{% ui "nav.menu" %}</button>
   </div>
@@ -49,7 +49,7 @@
   <p class="status"><i class="dot" aria-hidden="true"></i>{% ui "status.open" %}</p>
 </div>
 
-<main id="app" data-page="{{ page_key|default:'' }}" data-title="{% block title_again %}{% if page_title %}{{ page_title }} · ozaydin.dev{% else %}{% ui 'site.title' %}{% endif %}{% endblock %}" data-alt-tr="{{ alt_urls.tr }}" data-alt-en="{{ alt_urls.en }}">
+<main id="app" data-page="{{ page_key|default:'' }}" data-title="{% block title_again %}{% page_title %}{% endblock %}" data-alt-tr="{{ alt_urls.tr }}" data-alt-en="{{ alt_urls.en }}">
 {% block content %}{% endblock %}
 </main>
 
@@ -59,7 +59,7 @@
       <a href="{% lurl 'home' %}">{% ui "nav.home_long" %}</a><a href="{% lurl 'projects' %}">{% ui "nav.projects" %}</a><a href="{% lurl 'blog' %}">{% ui "nav.blog" %}</a><a href="{% lurl 'about' %}">{% ui "nav.about" %}</a><a href="{% lurl 'contact' %}">{% ui "nav.contact" %}</a>
     </nav>
     <span>{% ui "copyright" %}</span>
-    <span class="links"><a href="https://github.com/rosko35" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/emre-%C3%B6zayd%C4%B1n-b65409270/" target="_blank" rel="noopener">LinkedIn</a></span>
+    {% if social_links %}<span class="links">{% for p in social_links %}<a href="{{ p.url }}" target="_blank" rel="me noopener">{{ p.label }}</a>{% endfor %}</span>{% endif %}
   </div>
 </footer>
 

@@ -136,7 +136,7 @@ class Project(models.Model):
             return {"url": src.url, "w": im.width or 800, "h": im.height or 600}
         return None
 
-    def get_absolute_url(self, lang="tr"):
+    def get_absolute_url(self, lang="en"):
         return reverse(f"{lang}:project", kwargs={"slug": self.slug})
 
     def save(self, *args, **kwargs):

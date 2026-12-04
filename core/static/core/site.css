@@ -233,7 +233,7 @@ h2.h { font: 400 clamp(2.6rem, 5vw, 5.4rem)/0.9 var(--serif); letter-spacing: -0
 }
 @media not ((hover: hover) and (pointer: fine)) {
   .peek { display: none; }
-  .shot { display: block; grid-column: 2 / 9; margin-top: 18px; width: min(72%, 420px); aspect-ratio: 4 / 3; transform: rotate(-3deg); transform-origin: 20% 50%; }
+  .item .shot { display: block; grid-column: 2 / 9; margin-top: 18px; width: min(72%, 420px); aspect-ratio: 4 / 3; transform: rotate(-3deg); transform-origin: 20% 50%; }
   .tp.solo { display: block; grid-column: 2 / 9; margin-top: 18px; width: min(60%, 340px); }
   .tp.solo svg { width: 100%; height: auto; }
 }
@@ -290,7 +290,7 @@ h1.pd-title { font-size: clamp(3.25rem, 9vw, 9rem); max-width: min(14ch, 100%); 
 .pd-lead { max-width: 34ch; }
 .pd-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-block: 22px; border-block: 1px solid var(--rule); margin-bottom: clamp(48px, 5vw, 72px); }
 .pd-meta dt { margin-bottom: 8px; }
-.pd-meta dd { font-size: 16px; }
+.pd-meta dd { font-size: 16px; overflow-wrap: anywhere; }
 .panel { display: grid; gap: 12px; }
 .panel.glass { background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .panel.cover, .panel.tape-panel, .panel.video-panel { margin: 0 0 clamp(48px, 5vw, 72px); }
@@ -414,7 +414,7 @@ h1.pd-title { font-size: clamp(3.25rem, 9vw, 9rem); max-width: min(14ch, 100%); 
   .item .t { grid-column: 2 / 4; font-size: clamp(2.6rem, 12.5vw, 3.4rem); }
   .item .d { grid-column: 2 / 3; grid-row: 2; }
   .item .y { grid-column: 3; grid-row: 2; }
-  .shot { display: block; grid-column: 2 / 4; grid-row: 3; width: 76%; margin: 14px 0 10px 4px; aspect-ratio: 4 / 3; transform: rotate(-3deg); transform-origin: 20% 50%; }
+  .item .shot { display: block; grid-column: 2 / 4; grid-row: 3; width: 76%; margin: 14px 0 10px 4px; aspect-ratio: 4 / 3; transform: rotate(-3deg); transform-origin: 20% 50%; }
   .tp.solo { grid-column: 2 / 4; grid-row: 3; width: 64%; margin: 14px 0 10px 4px; }
 
   /* Ana sayfa: tam ekran sahneler. Her bölüm ekrana oturur; içerik altta, bit şekli üstte. */
